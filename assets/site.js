@@ -125,7 +125,7 @@
   /* ---------- about: scrubbed word highlight ---------- */
   var aboutCopy = document.getElementById("about-copy");
   if (aboutCopy) {
-    var keys = ["technical precision", "creative storytelling", "AI", "Plexus", "gesture"];
+    var keys = ["architecture", "events", "AI"];
     var raw = aboutCopy.textContent.trim();
     aboutCopy.textContent = "";
     aboutCopy.setAttribute("aria-label", raw);
