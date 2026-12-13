@@ -14,6 +14,18 @@
 
 <div data-cursor aria-hidden="true"></div>
 
+<!-- Wireframe headline: outline of the JOINED glyph silhouette, so overlapping
+     subpaths (Syne's "T" is a bar plus a stem) don't draw lines inside each other. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="text-outline" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="fat"/>
+    <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="thin"/>
+    <feComposite in="fat" in2="thin" operator="out" result="ring"/>
+    <feFlood result="ink"/>
+    <feComposite in="ink" in2="ring" operator="in"/>
+  </filter>
+</svg>
+
 <header id="header">
   <div class="container">
     <nav>

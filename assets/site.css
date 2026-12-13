@@ -81,17 +81,9 @@ nav{display:flex;justify-content:space-between;align-items:center}
 }
 .hero h1 .accent{color:var(--peacock)}
 .hero h1 .outline{
-  color: transparent;
-  text-shadow:
-    .012em 0 0 var(--ink),
-    -.012em 0 0 var(--ink),
-    0 .012em 0 var(--ink),
-    0 -.012em 0 var(--ink),
-    .009em .009em 0 var(--ink),
-    -.009em .009em 0 var(--ink),
-    .009em -.009em 0 var(--ink),
-    -.009em -.009em 0 var(--ink);
+  color:var(--ink);filter:url(#text-outline);
 }
+#text-outline feFlood{flood-color:var(--ink)}
 .hero-sub{
   margin-top:2rem;max-width:46ch;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--ink-dim);
 }
