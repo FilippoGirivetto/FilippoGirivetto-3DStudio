@@ -445,23 +445,23 @@
     });
   }
 
-  /* ---------- custom cursor ---------- */
+  /* ---------- custom cursor: grows on anything clickable ---------- */
   var cursor = document.querySelector("[data-cursor]");
   if (cursor && !coarse) {
-    var label = cursor.querySelector("[data-cursor-label]");
     var cxTo = gsap.quickTo(cursor, "x", { duration: 0.3, ease: "power3.out" });
     var cyTo = gsap.quickTo(cursor, "y", { duration: 0.3, ease: "power3.out" });
     document.addEventListener("pointermove", function (e) { cxTo(e.clientX); cyTo(e.clientY); });
-    document.querySelectorAll("[data-cursor-label]").forEach(function (t) {
-      t.addEventListener("pointerenter", function () {
-        if (label) label.textContent = t.dataset.cursorLabel;
+
+    var interactive = 'a, button, input, textarea, select, [data-cursor-label]';
+    document.addEventListener("pointerover", function (e) {
+      if (e.target.closest && e.target.closest(interactive)) {
         gsap.to(cursor, { scale: 3.4, duration: 0.35, ease: "power3.out" });
-        if (label) gsap.to(label, { opacity: 1, scale: 1 / 3.4, duration: 0.2 });
-      });
-      t.addEventListener("pointerleave", function () {
-        gsap.to(cursor, { scale: 1, duration: 0.35, ease: "power3.out" });
-        if (label) gsap.to(label, { opacity: 0, scale: 1, duration: 0.2 });
-      });
+      }
+    });
+    document.addEventListener("pointerout", function (e) {
+      if (!e.target.closest || !e.target.closest(interactive)) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(interactive)) return;
+      gsap.to(cursor, { scale: 1, duration: 0.35, ease: "power3.out" });
     });
   }
 
