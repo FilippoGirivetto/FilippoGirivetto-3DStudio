@@ -125,16 +125,33 @@
   /* ---------- about: scrubbed word highlight ---------- */
   var aboutCopy = document.getElementById("about-copy");
   if (aboutCopy) {
-    var keys = ["architecture", "events", "AI"];
+    var keys = ["architecture", "events", "video content", "product visualization", "renders", "animations", "motion design"];
     var raw = aboutCopy.textContent.trim();
     aboutCopy.textContent = "";
     aboutCopy.setAttribute("aria-label", raw);
-    raw.split(/(\s+)/).forEach(function (part) {
-      if (!part.trim()) { aboutCopy.appendChild(document.createTextNode(part)); return; }
-      var w = document.createElement("span");
-      w.className = "w" + (keys.indexOf(part.replace(/[—.,;:]/g, "")) > -1 ? " key" : "");
-      w.textContent = part;
-      aboutCopy.appendChild(w);
+    var keyRe = new RegExp("(" + keys.map(function (k) {
+      return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("|") + ")", "gi");
+    var addWord = function (text) {
+      text.split(/(\s+)/).forEach(function (t) {
+        if (!t) return;
+        if (!t.trim()) { aboutCopy.appendChild(document.createTextNode(t)); return; }
+        var w = document.createElement("span");
+        w.className = "w";
+        w.textContent = t;
+        aboutCopy.appendChild(w);
+      });
+    };
+    raw.split(keyRe).forEach(function (part) {
+      if (!part) return;
+      if (keys.indexOf(part.toLowerCase()) > -1) {
+        var k = document.createElement("span");
+        k.className = "w key";
+        k.textContent = part;
+        aboutCopy.appendChild(k);
+      } else {
+        addWord(part);
+      }
     });
     var words = aboutCopy.querySelectorAll(".w");
     // toggle .lit class via scrub progress

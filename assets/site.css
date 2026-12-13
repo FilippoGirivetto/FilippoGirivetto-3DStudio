@@ -146,7 +146,7 @@ section{position:relative}
 .about-copy{font-size:clamp(1.25rem,2.6vw,2.05rem);line-height:1.45;font-weight:500;max-width:30ch}
 .about-copy .w{color:rgba(240,237,230,.18);transition:color .35s}
 .about-copy .w.lit{color:var(--ink)}
-.about-copy .w.key{color:rgba(18,179,168,.28)}
+.about-copy .w.key{color:var(--accent)}
 .about-copy .w.key.lit{color:var(--accent)}
 .about-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fact{background:var(--bg-soft);padding:1.4rem}
