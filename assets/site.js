@@ -417,18 +417,6 @@
     }
   }
 
-  /* ---------- hero shapes: slow rotate + scroll drift ---------- */
-  gsap.utils.toArray(".hero-shapes .shape").forEach(function (shape, i) {
-    gsap.to(shape, {
-      rotation: i % 2 ? -24 : 24, yoyo: true, repeat: -1,
-      duration: 7 + i * 1.5, ease: "sine.inOut"
-    });
-    gsap.to(shape, {
-      yPercent: (i % 2 ? -18 : 14), ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.1 }
-    });
-  });
-
   /* ---------- parallax layers ---------- */
   gsap.utils.toArray("[data-parallax-layer]").forEach(function (layer) {
     var speed = Number(layer.dataset.parallaxSpeed || 0.15);
