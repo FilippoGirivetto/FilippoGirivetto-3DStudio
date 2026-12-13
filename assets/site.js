@@ -456,11 +456,11 @@
       t.addEventListener("pointerenter", function () {
         if (label) label.textContent = t.dataset.cursorLabel;
         gsap.to(cursor, { scale: 3.4, duration: 0.35, ease: "power3.out" });
-        if (label) gsap.to(label, { opacity: 1, duration: 0.2 });
+        if (label) gsap.to(label, { opacity: 1, scale: 1 / 3.4, duration: 0.2 });
       });
       t.addEventListener("pointerleave", function () {
         gsap.to(cursor, { scale: 1, duration: 0.35, ease: "power3.out" });
-        if (label) gsap.to(label, { opacity: 0, duration: 0.2 });
+        if (label) gsap.to(label, { opacity: 0, scale: 1, duration: 0.2 });
       });
     });
   }
