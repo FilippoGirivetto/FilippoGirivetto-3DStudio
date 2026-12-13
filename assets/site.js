@@ -451,8 +451,11 @@
   }
 
   /* ---------- custom cursor: grows on anything clickable ---------- */
+  /* Animated as an SVG radius, not a transform scale, so it stays crisp when enlarged. */
   var cursor = document.querySelector("[data-cursor]");
-  if (cursor && !coarse) {
+  var cursorDot = cursor && cursor.querySelector("circle");
+  if (cursor && cursorDot && !coarse) {
+    gsap.set(cursor, { xPercent: -50, yPercent: -50 });
     var cxTo = gsap.quickTo(cursor, "x", { duration: 0.3, ease: "power3.out" });
     var cyTo = gsap.quickTo(cursor, "y", { duration: 0.3, ease: "power3.out" });
     document.addEventListener("pointermove", function (e) { cxTo(e.clientX); cyTo(e.clientY); });
@@ -460,13 +463,13 @@
     var interactive = 'a, button, input, textarea, select, [data-cursor-label]';
     document.addEventListener("pointerover", function (e) {
       if (e.target.closest && e.target.closest(interactive)) {
-        gsap.to(cursor, { scale: 3.4, duration: 0.35, ease: "power3.out" });
+        gsap.to(cursorDot, { attr: { r: 20 }, duration: 0.35, ease: "power3.out" });
       }
     });
     document.addEventListener("pointerout", function (e) {
       if (!e.target.closest || !e.target.closest(interactive)) return;
       if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(interactive)) return;
-      gsap.to(cursor, { scale: 1, duration: 0.35, ease: "power3.out" });
+      gsap.to(cursorDot, { attr: { r: 6 }, duration: 0.35, ease: "power3.out" });
     });
   }
 
