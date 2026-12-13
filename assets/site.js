@@ -379,7 +379,7 @@
         var depth = (pts[a*3+2] + pts[b*3+2]) / 2;
         var alpha = 0.5 - depth * 0.32;
         if (alpha <= 0.02) continue;
-        ctx.strokeStyle = "rgba(18,179,168," + alpha.toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(232,54,42," + alpha.toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(proj[a*2], proj[a*2+1]);
         ctx.lineTo(proj[b*2], proj[b*2+1]);
