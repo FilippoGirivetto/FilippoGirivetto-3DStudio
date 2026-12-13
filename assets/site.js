@@ -397,24 +397,29 @@
     requestAnimationFrame(draw);
   }
 
-  /* ---------- marquee ---------- */
+  /* ---------- marquee: slow autonomous drift ---------- */
   var marqueeTrack = document.querySelector("[data-marquee]");
   if (marqueeTrack) {
-    var half = marqueeTrack.scrollWidth / 2;
-    gsap.to(marqueeTrack, {
-      x: -half, ease: "none", duration: 22, repeat: -1,
-      scrollTrigger: {
-        trigger: ".marquee", start: "top bottom", end: "bottom top",
-        onToggle: function (self) { self.isActive ? gsap.getTweensOf(marqueeTrack).forEach(function(t){return t.play();}) : gsap.getTweensOf(marqueeTrack).forEach(function(t){return t.pause();}); }
-      }
-    });
-    // velocity-reactive speed
-    if (lenis) {
-      lenis.on("scroll", function (e) {
-        var boost = gsap.utils.clamp(0.4, 3, 1 + Math.abs(e.velocity) / 60);
-        gsap.to(marqueeTrack, { timeScale: boost, duration: 0.2, overwrite: true });
+    var marqueeTween;
+    var buildMarquee = function () {
+      if (marqueeTween) marqueeTween.kill();
+      var half = marqueeTrack.scrollWidth / 2;
+      if (!half) return;
+      gsap.set(marqueeTrack, { x: 0 });
+      marqueeTween = gsap.to(marqueeTrack, {
+        x: -half, ease: "none", duration: Math.max(30, half / 45), repeat: -1,
+        scrollTrigger: {
+          trigger: ".marquee", start: "top bottom", end: "bottom top",
+          onToggle: function (self) { self.isActive ? marqueeTween.play() : marqueeTween.pause(); }
+        }
       });
-    }
+    };
+    buildMarquee();
+    window.addEventListener("load", buildMarquee);
+    window.addEventListener("resize", function () {
+      clearTimeout(buildMarquee._t);
+      buildMarquee._t = setTimeout(buildMarquee, 200);
+    });
   }
 
   /* ---------- parallax layers ---------- */
