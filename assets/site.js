@@ -298,14 +298,6 @@
 
     var N = 42;
     var ico = buildIco();
-    // Hero shape = constellation mesh baked from a photo (assets/face-mesh.js).
-    if (window.FACE_MESH) {
-      var fv = [], fe = [], fV = window.FACE_MESH.v, fE = window.FACE_MESH.e;
-      for (var fi = 0; fi < fV.length; fi += 3) fv.push([fV[fi], fV[fi + 1], fV[fi + 2]]);
-      for (var fj = 0; fj < fE.length; fj += 2) fe.push([fE[fj], fE[fj + 1]]);
-      N = fv.length;
-      ico = { verts: fv, edges: fe };
-    }
     var torus = buildTorus(N);
     var cube = buildCube(N);
     var shapes = [ico, torus, cube];
@@ -370,9 +362,9 @@
 
       // place: right side on desktop, center-faded on mobile
       var desktop = W > 760;
-      var cx = desktop ? W * 0.79 + mouseX * 24 : W * 0.5 + mouseX * 14;
+      var cx = desktop ? W * 0.72 + mouseX * 24 : W * 0.5 + mouseX * 14;
       var cy = H * 0.5 + mouseY * 18;
-      var scale = Math.min(W, H) * (desktop ? 0.22 : 0.3);
+      var scale = Math.min(W, H) * (desktop ? 0.34 : 0.3);
 
       var ax = spin * 1.3 + mouseY * 0.35 + scrollT * 0.9;
       var ay = spin * 1.9 + mouseX * 0.45 + scrollT * 1.4;
@@ -410,18 +402,13 @@
         ctx.lineTo(proj[b*2], proj[b*2+1]);
         ctx.stroke();
       }
-      // vertex dots on front hemisphere (squares when the mesh is dense: ~600 arcs/frame is too slow)
+      // vertex dots on front hemisphere
       ctx.fillStyle = "rgba(240,237,230,.5)";
-      var dense = N > 120;
       for (var j = 0; j < N; j++) {
         if (pts[j*3+2] > 0.4) continue;
-        if (dense) {
-          ctx.fillRect(proj[j*2] - 1.2, proj[j*2+1] - 1.2, 2.4, 2.4);
-        } else {
-          ctx.beginPath();
-          ctx.arc(proj[j*2], proj[j*2+1], 1.3, 0, 6.2832);
-          ctx.fill();
-        }
+        ctx.beginPath();
+        ctx.arc(proj[j*2], proj[j*2+1], 1.3, 0, 6.2832);
+        ctx.fill();
       }
     }
     requestAnimationFrame(draw);
