@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.filippogirivetto.com/sitemap.xml
+Sitemap: https://filippogirivetto.com/sitemap.xml
